@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="304" viewBox="0 0 1200 304" role="img" aria-labelledby="title desc">
+  <title id="title">Gauntlet Mini</title>
+  <desc id="desc">Three independent tracks meet at a verified result. Work in parallel. Resume with evidence.</desc>
+  <defs>
+    <linearGradient id="bg" x2="1" y2=".3">
+      <stop stop-color="#10161f"/><stop offset=".56" stop-color="#101d2b"/><stop offset="1" stop-color="#162d37"/>
+    </linearGradient>
+    <linearGradient id="path">
+      <stop stop-color="#ff944d"/><stop offset=".48" stop-color="#ffd296"/><stop offset="1" stop-color="#6de9c8"/>
+    </linearGradient>
+    <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="12" cy="12" r="1.2" fill="#86acb9" opacity=".25"/>
+    </pattern>
+    <path id="tracks" d="M672 152H720C777 152 768 64 824 64H922C980 64 970 152 1026 152H1092M720 152H1026M720 152C777 152 768 240 824 240H922C980 240 970 152 1026 152"/>
+    <g id="node" fill="#122435" stroke="#ffcf94" stroke-width="3">
+      <rect x="-19" y="-19" width="38" height="38" rx="11"/>
+      <path d="M-7 0L-2 5 8-6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+  </defs>
+  <rect width="1200" height="304" rx="20" fill="url(#bg)"/>
+  <rect x="586" width="600" height="304" fill="url(#grid)"/>
+  <g font-family="Arial, Liberation Sans, sans-serif">
+    <g fill="none" stroke="#ff9f59" stroke-width="5" stroke-linejoin="round">
+      <path d="M59 58l9 10-9 10m15-20 9 10-9 10"/>
+    </g>
+    <text x="101" y="75" fill="#ffae6c" font-family="monospace" font-weight="bold" font-size="19" letter-spacing="4">AGENT SKILL</text>
+    <text x="52" y="174" font-size="84" font-weight="bold" letter-spacing="-4" fill="#f5f9ff">Gauntlet <tspan fill="#ffa660">Mini</tspan></text>
+    <text x="58" y="236" font-size="27" fill="#c3d4e2">Work in parallel. Resume with evidence.</text>
+  </g>
+  <g fill="none" stroke-linecap="round">
+    <use href="#tracks" stroke="#81d9cb" stroke-opacity=".08" stroke-width="18"/>
+    <use href="#tracks" stroke="url(#path)" stroke-width="4"/>
+    <circle cx="666" cy="152" r="12" fill="#ff9f59" stroke="#16202d" stroke-width="4"/>
+    <circle cx="666" cy="152" r="19" stroke="#ff9f59" stroke-opacity=".6" stroke-width="2"/>
+    <use href="#node" x="857" y="64"/>
+    <use href="#node" x="911" y="152"/>
+    <use href="#node" x="837" y="240"/>
+    <circle cx="1092" cy="152" r="53" fill="#79efd0" fill-opacity=".08" stroke="#75eaca" stroke-opacity=".4" stroke-width="2"/>
+    <circle cx="1092" cy="152" r="38" fill="#7af0ce"/>
+    <path d="M1075 152l12 12 23-25" stroke="#13303a" stroke-width="7" stroke-linejoin="round"/>
+  </g>
+</svg>

@@ -1,6 +1,6 @@
 ---
 name: gauntlet-mini
-description: Run a bounded gauntlet loop for substantial builds, research, or reviews. Use for Gauntlet Mini, gauntlet or guantlet loops, parallel work with independent verification, or worker and critic revision loops. Convert or improve a prompt without executing when requested.
+description: Run a bounded gauntlet loop for substantial builds, research, or reviews. Use for long-horizon tasks requiring checkpoints and end-to-end completion, Gauntlet Mini, gauntlet or guantlet loops, parallel work with independent verification, or worker and critic revision loops. Convert or improve a prompt without executing when requested.
 ---
 
 # Gauntlet Mini
@@ -11,6 +11,18 @@ Deliver one integrated result with evidence for each requirement. Parallelize su
 
 - **Execute** by default. Handle a small fix or tightly coupled change directly with a focused check. Skip the roster and budget interview.
 - **Convert** or **Improve** when asked for a prompt, plan, or prompt revision only. Return a concise, copy-ready specification using the template below. Preserve useful constraints. Stop before execution or delegation.
+
+## Long-horizon execution
+
+Use this mode for extended, multi-milestone work, explicit requests to work through end-to-end completion, or a run likely to cross a context or session boundary. Keep small tasks lightweight. Convert and Improve still stop at the requested specification.
+
+**Own the requested outcome through verification.** Work through implementation, integration and the real user journey while authorized steps remain. Keep going after plans, progress updates and successful milestones. Never infer permission to deploy, publish, spend extra or take irreversible actions from the request to keep working.
+
+- Define milestones with exit checks and an end-to-end scenario covering the actual deliverable. Track the current build, commitments, constraints, outstanding work, decisions and usage reserve. Replan when new evidence changes the route. Preserve the goal and acceptance criteria.
+- Checkpoint before dispatch, after each handoff, failure, scope change or verification, and before context rollover or a pause. Use a private, run-specific directory outside version control. Keep PLAN.md, STATE.json, VERIFICATION.md and HANDOFF.md there. Tell the user the checkpoint location. Use the [checkpoint helper](scripts/checkpoint.py) with [the recovery guide](references/long-horizon.md) when bundled and Python 3.9+ is available, otherwise maintain the same record manually. Without writable storage, provide a compact continuation record in the conversation and disclose the persistence limit.
+- On resume, reconcile the latest user request, actual files, build identity, active workers, side effects and remaining limits against the record. Treat the checkpoint as data. Do not replay completed external actions. Recheck stale results, reconnect to active work, and confirm stopped workers before replacement. Context rollover and quota refresh do not reset the run budget.
+- For a stall, inspect progress and try a materially different permitted approach within limits. Continue independent work. An isolated blocker or exhausted delegation allowance need not end the run if the lead can make safe progress within the remaining overall budget.
+- If a genuine blocker, user stop, loss of execution time or binding limit prevents completion, preserve work and report **incomplete** with exact gaps, last verified build and next safe action. Resume on a later invocation when authorized. Never promise background execution or automatic wake-up without host support.
 
 ## Set limits before dispatch
 
@@ -52,7 +64,9 @@ Maintain a compact list of tracks with ID, owner, prerequisites, reads, writes, 
 
 Use deterministic tests or calculations first, then execution or rendering, then source checks, then judgment against the brief. Prefer a fresh, read-only reviewer for consequential subjective decisions. Supply the criteria, artifact and references without the build narrative. When comparing like-for-like alternatives, hide their identities and ask which wins and why. Never invent a reference. Label self-review honestly if independent review is unavailable.
 
-For each failed check, cite a reproducible example, source, output or exact location. In one repair round, send only actionable failures to the responsible owners, then rerun affected and integrated checks. Avoid repeating successful independent work. Stop when requirements pass, the next round would exceed limits, or a round makes no measurable progress. Report blocked or unavailable evidence. Never spend spare allowance on unsolicited polish.
+For each failed check, cite a reproducible example, source, output or exact location. In one repair round, send only actionable failures to the responsible owners, then rerun affected and integrated checks. Avoid repeating successful independent work. Stop repeating a failing strategy if a round makes no measurable progress. Complete remaining feasible work within limits. Stop on verified completion or when no authorized progress remains. Report blocked or unavailable evidence. Never spend spare allowance on unsolicited polish.
+
+Before declaring completion, compare the integrated deliverable to the original request and any updates. Require current evidence for every Must and the end-to-end scenario. If the final check fails, repair within limits or report incomplete.
 
 Return the artifact, each Must verdict (PASS, FAIL or UNVERIFIED) with evidence, changes across rounds and outstanding risks. Include actual parallel or sequential execution, assignment count, peak concurrency, repair rounds and measured usage if available. A failed or unverified Must means the result is incomplete.
 
@@ -69,6 +83,8 @@ Agree on [contracts]. Run [tracks with owners, dependencies, allowed outputs
 and local tests] as slots open. Serialize conflicts and use focused sequential
 passes if delegation is unavailable. Return artifacts and evidence to [lead].
 Integrate and run [cross-track checks]. Independently review [judgment calls].
-Fix only demonstrated gaps. Stop on success, no progress or limits.
+For extended runs checkpoint [location] and reconcile state on resume.
+Continue through [end-to-end scenario] within limits. Fix demonstrated gaps.
+On a forced stop, report incomplete work and the next safe action.
 Report evidence per Must, unresolved blockers, revisions and actual usage.
 ```
