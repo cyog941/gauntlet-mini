@@ -1,0 +1,15 @@
+{
+  "max_parallel": 3,
+  "assignments_left": 5,
+  "tracks": {
+    "api": {"writes": ["server"], "reads": ["contract"]},
+    "ui": {"writes": ["client"], "reads": ["contract"]},
+    "import": {"writes": ["importer"], "reads": ["contract"]},
+    "audit": {"writes": [], "reads": ["client"], "needs": ["ui"]},
+    "end-to-end": {
+      "writes": ["test-db"],
+      "reads": ["server", "client", "importer"],
+      "needs": ["api", "ui", "import"]
+    }
+  }
+}

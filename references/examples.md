@@ -1,66 +1,43 @@
-# Conversion examples
+# Worked examples
 
-## Example 1: Product landing page
+## Independent implementation tracks
 
-User prompt:
+> Add CSV import to a working dashboard. Use parallel workers and verify the combined result.
 
-> Build a premium landing page for my electrolyte drink using a gauntlet loop.
+Freeze the CSV fixture, API schema and duplicate-row policy. Start API, UI and import owners together if capacity allows. Inspect their handoffs and release dependent checks as each prerequisite passes. The [scheduling walkthrough](planning.md) covers the exact split, blocked work and integration test.
 
-Fit decision: Use a gauntlet only after establishing the brand brief and page strategy.
+## Research on a limited budget
 
-Suggested phases:
+> Compare five competitors. Allow two workers and three assignments total.
 
-1. Baseline: confirm audience, positioning, claims, brand references, and required sections.
-2. Parallel workers:
-   - content/claims researcher owns source-backed product copy;
-   - visual-system worker owns tokens and composition direction;
-   - implementation worker owns the page code after receiving the approved baseline.
-3. Evaluation:
-   - build and browser checks;
-   - required-section and claim-source checks;
-   - accessibility/performance checks;
-   - screenshot comparison and final visual rubric.
-4. Stop after two revision cycles or once every must-have criterion passes.
+The lead defines one comparison table, date range and evidence standard. Two researchers cover distinct competitor sets and return source links, dates and quotations for each claim. The lead normalizes currencies and billing periods, reconciles conflicting figures and checks the final table. Use the third assignment only for a material gap. Mark unavailable pricing unknown.
 
-Avoid multiple workers editing the same page at once. Do not grade only on whether it “looks premium.”
+## Landing page with a shared output
 
-## Example 2: Competitive research report
+> Build a premium landing page for my electrolyte drink.
 
-User prompt:
+Identify the audience and approved product claims. One owner drafts sourced copy while another proposes a visual system. The lead implements the page after accepting both handoffs. Check mobile and desktop rendering, keyboard access and signup behavior. Trace every health claim to an approved source. Compare against supplied brand references when available. If there is no reference, evaluate legibility, hierarchy and the written brief.
 
-> Research five competitors and make the analysis extremely thorough.
+## Small change
 
-Fit decision: Use a lighter gauntlet if the competitors can be researched independently.
+> Change the submit button label to “Send” and use the gauntlet loop.
 
-Suggested workers: one or two source gatherers covering distinct competitor sets, plus a synthesis owner. Use one grounding evaluator to trace claims to sources and one coverage check against the research questions. Do not create five writers whose prose must later be reconciled.
+Make the change directly. Check the rendered label, accessible name and submit behavior. Report evidence. No delegated assignments are needed.
 
-## Example 3: Small code change
+## Convert only
 
-User prompt:
-
-> Change the submit button label and use a gauntlet loop to verify it.
-
-Fit decision: Use one agent. The work is small, tightly scoped, and directly verifiable.
-
-Improved prompt:
+> Turn this dashboard accessibility audit into a gauntlet prompt. Do not run it.
 
 ```text
-Change the submit button label to [text], run the relevant focused test or browser
-check, and report the file changed and verification result. Do not modify anything else.
+Audit the existing dashboard without changing product direction. Preserve
+the supplied design system. Keep two concurrent workers, four assignments
+total and one repair round. Use inherited models and reserve the final check
+for the lead. If workers are unavailable, run the passes sequentially.
+
+Run read-only keyboard and contrast audits independently. Return affected
+elements, reproduction steps and measured results. The lead owns all edits.
+Require keyboard access to every action, visible focus and WCAG AA contrast.
+Fix demonstrated failures, rerun both checks on the integrated UI and
+recheck the main dashboard flow. Stop on success, no progress or limits.
+Return evidence per requirement, unresolved gaps and actual usage if known.
 ```
-
-## Example 4: Existing MVP refinement
-
-User prompt:
-
-> Turn this working dashboard into a gauntlet prompt that improves quality without changing its product direction.
-
-Fit decision: Use a gauntlet because a baseline exists and improvement tracks can be separated.
-
-Suggested workers:
-
-- interaction/accessibility audit;
-- performance/data-loading audit;
-- visual-system consistency audit.
-
-Have the integrator approve proposed changes against the existing design system before implementation. Use deterministic tests and browser evidence first, then one final visual review. Cap at two cycles and list rejected changes that would alter product direction.

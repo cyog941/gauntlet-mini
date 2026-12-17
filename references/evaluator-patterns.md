@@ -12,7 +12,7 @@ Use, in order:
 4. accessibility and performance checks;
 5. rubric review for maintainability and polish.
 
-Good must-have criteria include successful build, required flows working, no console errors, keyboard access, and exact data behavior. Treat subjective visual preference as Polish unless the brief makes it essential.
+Good must-have criteria include successful build, required flows working, no console errors, keyboard access, and exact data behavior. Treat subjective visual preference as optional polish unless the brief makes it essential.
 
 ## Research and analysis
 
@@ -61,4 +61,4 @@ Required fix: [smallest change that satisfies the criterion]
 Confidence: high | medium | low
 ```
 
-Reject feedback that is purely stylistic, expands scope, or cannot point to evidence.
+Reject unsupported feedback and scope changes. Treat style as a requirement only when the brief makes it one.
