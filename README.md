@@ -8,11 +8,15 @@
   <a href="references/examples.md">Examples</a>
 </p>
 
-**Gauntlet Mini** is a skill for **Codex, Antigravity CLI and Claude Code**. Give your agent an outcome and a way to test it. The agent splits independent work across available workers, saves progress on long tasks and checks the finished result end to end.
+**Gauntlet Mini** helps **Codex, Claude Code and Antigravity CLI** finish jobs that span multiple files, workers or sessions. Set a limit on parallel work and retries. Come back to a record of what passed, what failed and where to pick up.
 
-Small fixes stay with one agent. The [skill](SKILL.md) works on its own. Two optional Python tools help with scheduling and checkpoints.
+> **Example** · You ask for CSV import. The API, interface and importer pass their own tests. Then the agent imports the same file twice in a browser and finds 24 rows where there should be 12. It sends the duplicate bug back for repair and checks the final count against the API.
+
+[See the example report](#example-report) · [Read the skill](SKILL.md) · [MIT license](LICENSE)
 
 ## Install
+
+One Git clone installs the skill. The agent you already use runs it. No extra service or API key is required.
 
 **Codex and Antigravity CLI** share one installation.
 
@@ -47,7 +51,16 @@ For a project-only install, clone into `.agents/skills/gauntlet-mini/` for Codex
 
 ## Try it
 
-Copy this into Codex, or replace the leading `$` with `/` for the other clients.
+Start with a read-only review in an existing project. Use `/` in place of `$` for Claude Code or Antigravity CLI.
+
+```text
+$gauntlet-mini Review the current branch against the default branch.
+Check for regressions and missing tests in parallel with at most two workers.
+Report only findings you can back up with a file location or a failing check.
+Leave the files unchanged.
+```
+
+For a larger build, give the agent an outcome it can verify and a place to save progress.
 
 ```text
 $gauntlet-mini Add CSV import to the dashboard. Work through end-to-end
@@ -66,7 +79,22 @@ The lead agrees on a sample CSV and a response schema. That lets three substanti
 | Keyboard audit | The UI passes | Every action is reachable with visible focus |
 | Integration test | All three pieces pass | Two imports yield the same total in the API and browser |
 
-If duplicate rows appear, the lead routes that failure to the importer owner and rechecks the affected flow. The lead verifies the merged result before calling it complete.
+## Example report
+
+An illustrative handoff after fixing the duplicate import might look like this.
+
+```text
+Dashboard CSV import  ·  build 42
+
+PASS  Import twice     12 rows after each import
+PASS  API and browser  Both show 12 rows
+PASS  Keyboard         Tab and Enter complete the import
+
+Repair   The importer now skips previously imported rows.
+Recheck  The lead repeated the full flow on the integrated build.
+```
+
+A missing required check leaves the run incomplete. [Try the checkpoint walkthrough](references/long-horizon.md) to see how the helper records those results.
 
 **Want just the plan?** Ask for “a copy-ready gauntlet prompt only” to skip execution.
 
